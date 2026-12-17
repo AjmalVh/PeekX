@@ -526,7 +526,6 @@ final class PreviewViewController: NSViewController, QLPreviewingController {
             previewSpinner.centerXAnchor.constraint(equalTo: imageContainer.centerXAnchor),
             previewSpinner.centerYAnchor.constraint(equalTo: imageContainer.centerYAnchor),
             
-            imageContainer.widthAnchor.constraint(equalTo: stack.widthAnchor),
             imageContainer.heightAnchor.constraint(equalToConstant: 340)
         ])
         
@@ -549,6 +548,8 @@ final class PreviewViewController: NSViewController, QLPreviewingController {
         previewMessageLabel.isHidden = true
         
         stack.addArrangedSubview(imageContainer)
+        // Must be activated after imageContainer is in the stack (needs a common ancestor).
+        imageContainer.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
         stack.addArrangedSubview(previewTitleLabel)
         stack.addArrangedSubview(previewInfoLabel)
         stack.addArrangedSubview(previewMessageLabel)
